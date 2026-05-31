@@ -4,7 +4,7 @@ Tags: gallery, image gallery, masonry, lightbox, elementor
 Requires at least: 5.0
 Tested up to: 7.0
 Requires PHP: 7.4
-Stable tag: 1.0.17
+Stable tag: 1.0.18
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -16,7 +16,7 @@ Pixi Image Gallery is a fast, responsive, and SEO-friendly WordPress gallery plu
 
 Whether you're a photographer, designer, or business owner, Pixi Image Gallery gives you everything you need to showcase images beautifully — without slowing down your site.
 
-**Live Demo Peview:** : https://plugins.pxelcode.com/pixi-image-gallery
+**Live Demo Peview:** : <a href="https://plugins.pxelcode.com/pixi-image-gallery" target="_blank">Watch Demo Peview</a>
 
 **Key Features:**
 
