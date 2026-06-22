@@ -64,6 +64,9 @@ No. The plugin uses lazy loading and optimized assets to keep your site fast.
 
 == Changelog ==
 
+= 1.0.24 =
+* Admin Dashboard improved
+
 = 1.0.12 =
 * New layout Added
 * Fixed lightbox z-index conflict with some themes
