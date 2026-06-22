@@ -76,6 +76,7 @@ class Pixi_Image_Gallery {
 
 		$this->load_dependencies();
 		$this->set_locale();
+		$this->define_admin_page();
 	}
 
 	/**
@@ -108,6 +109,12 @@ class Pixi_Image_Gallery {
 		 */
 		require_once plugin_dir_path( dirname( __FILE__ ) ) . 'admin/class-pixi-image-gallery-i18n.php';
 
+		/**
+		 * The class responsible for the admin dashboard page
+		 * (required-plugin status + premium upgrade button).
+		 */
+		require_once plugin_dir_path( dirname( __FILE__ ) ) . 'admin/class-pixi-admin-page.php';
+
 		$this->loader = new Pixi_Image_Gallery_Loader();
 
 	}
@@ -126,6 +133,21 @@ class Pixi_Image_Gallery {
 		$plugin_i18n = new Pixi_Image_Gallery_i18n();
 
 		$this->loader->add_action( 'plugins_loaded', $plugin_i18n, 'load_plugin_textdomain' );
+
+	}
+
+	/**
+	 * Register the admin dashboard page (status of required plugins + upgrade button).
+	 *
+	 * Instantiating the class is enough — it registers its own
+	 * `admin_menu` / `admin_enqueue_scripts` hooks in its constructor.
+	 *
+	 * @since    1.0.0
+	 * @access   private
+	 */
+	private function define_admin_page() {
+
+		new Pixi_Image_Gallery_Admin_Page();
 
 	}
 

@@ -80,9 +80,32 @@ final class Plugin {
 	 */
 	public function __construct() {
 
+		add_action( 'wp_ajax_pixi_dismiss_elementor_notice', [ $this, 'ajax_dismiss_elementor_notice' ] );
+
 		if ( $this->is_compatible() ) {
 			add_action( 'elementor/init', [ $this, 'init' ] );
 		}
+
+	}
+
+	/**
+	 * AJAX handler: permanently dismiss the "Elementor required" notice
+	 * for the current user.
+	 *
+	 * @since 1.0.0
+	 * @access public
+	 */
+	public function ajax_dismiss_elementor_notice() {
+
+		check_ajax_referer( 'pixi_dismiss_elementor_notice', 'nonce' );
+
+		if ( ! current_user_can( 'activate_plugins' ) ) {
+			wp_send_json_error();
+		}
+
+		update_user_meta( get_current_user_id(), 'pixi_dismissed_elementor_notice', 1 );
+
+		wp_send_json_success();
 
 	}
 
@@ -122,6 +145,8 @@ final class Plugin {
 	 * Admin notice
 	 *
 	 * Warning when the site doesn't have Elementor installed or activated.
+	 * Includes a one-click Install/Activate button, and is permanently
+	 * dismissible (per-user) via the standard WP notice dismiss button.
 	 *
 	 * @since 1.0.0
 	 * @access public
@@ -130,6 +155,32 @@ final class Plugin {
 
 		if ( isset( $_GET['activate'] ) ) unset( $_GET['activate'] );
 
+		// Respect a permanent per-user dismissal.
+		if ( get_user_meta( get_current_user_id(), 'pixi_dismissed_elementor_notice', true ) ) {
+			return;
+		}
+
+		if ( ! function_exists( 'get_plugins' ) ) {
+			require_once ABSPATH . 'wp-admin/includes/plugin.php';
+		}
+
+		$all_plugins        = get_plugins();
+		$elementor_installed = isset( $all_plugins['elementor/elementor.php'] );
+
+		if ( $elementor_installed ) {
+			$action_url = wp_nonce_url(
+				admin_url( 'plugins.php?action=activate&plugin=elementor/elementor.php' ),
+				'activate-plugin_elementor/elementor.php'
+			);
+			$button_label = esc_html__( 'Activate Elementor', 'pixi-image-gallery' );
+		} else {
+			$action_url = wp_nonce_url(
+				self_admin_url( 'update.php?action=install-plugin&plugin=elementor' ),
+				'install-plugin_elementor'
+			);
+			$button_label = esc_html__( 'Install Elementor', 'pixi-image-gallery' );
+		}
+
 		$message = sprintf(
 			/* translators: 1: Plugin name 2: Elementor */
 			esc_html__( '"%1$s" requires "%2$s" to be installed and activated.', 'pixi-image-gallery' ),
@@ -137,7 +188,27 @@ final class Plugin {
 			'<strong>' . esc_html__( 'Elementor', 'pixi-image-gallery' ) . '</strong>'
 		);
 
-		printf( '<div class="notice notice-warning is-dismissible"><p>%1$s</p></div>', $message );
+		$dismiss_nonce = wp_create_nonce( 'pixi_dismiss_elementor_notice' );
+
+		?>
+		<div class="notice notice-warning is-dismissible pixi-elementor-notice" data-nonce="<?php echo esc_attr( $dismiss_nonce ); ?>">
+			<p><?php echo $message; // phpcs:ignore -- built from escaped pieces above. ?></p>
+			<p>
+				<a href="<?php echo esc_url( $action_url ); ?>" class="button button-primary"><?php echo $button_label; ?></a>
+			</p>
+		</div>
+		<script>
+		jQuery( function( $ ) {
+			$( document ).on( 'click', '.pixi-elementor-notice .notice-dismiss', function () {
+				var notice = $( this ).closest( '.pixi-elementor-notice' );
+				$.post( ajaxurl, {
+					action: 'pixi_dismiss_elementor_notice',
+					nonce: notice.data( 'nonce' )
+				} );
+			} );
+		} );
+		</script>
+		<?php
 
 	}
 
