@@ -1,14 +1,14 @@
 <?php
 /**
- * Plugin Name: Pixi Filterable Image Gallery
+ * Plugin Name: Pixi Image Gallery
  * Description: Pixi Image Gallery is a fast, responsive, and SEO-friendly WordPress gallery plugin with masonry layouts, lightbox, AJAX filtering, Elementor support, and modern image showcase features.
- * Plugin URI:  #
- * Version:     1.0.24
+ * Plugin URI:  https://wordpress.org/plugins/pixi-image-gallery/
+ * Version:     1.0.25
  * Author:      Esrat Sultana
  * Author URI:  https://esrat.net/
  * License:           GPL v2 or later
  * License URI:       https://www.gnu.org/licenses/gpl-2.0.html
- * Requires PHP:      7.2
+ * Requires PHP:      7.4
  * Elementor tested up to:     3.5.0
  * Elementor Pro tested up to: 3.5.0
  * Requires Plugins: elementor
@@ -27,7 +27,7 @@ if ( ! defined( 'ABSPATH' ) ) {
  * Start at version 1.0.0 and use SemVer - https://semver.org
  * Rename this for your plugin and update it as you release new versions.
  */
-define( 'PIXI_IMAGE_GALLERY_VERSION', '1.0.24' );
+define( 'PIXI_IMAGE_GALLERY_VERSION', '1.0.25' );
 
 /**
  * Initiate the plugin's Elementor widgets once all plugins have loaded.

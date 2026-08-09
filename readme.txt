@@ -1,10 +1,10 @@
 === Pixi Image Gallery ===
-Contributors: themeux, pxelcode, esratpopy
+Contributors: themeux, pxelcode, esratpopy, alkesh7
 Tags: gallery, image gallery, masonry, lightbox, elementor
 Requires at least: 5.0
 Tested up to: 7.0
 Requires PHP: 7.4
-Stable tag: 1.0.24
+Stable tag: 1.0.25
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -34,7 +34,7 @@ Whether you're a photographer, designer, or business owner, Pixi Image Gallery g
 1. Upload the plugin files to `/wp-content/plugins/pixi-image-gallery`, or install the plugin through the WordPress Plugins screen directly.
 2. Activate the plugin through the **Plugins** screen in WordPress.
 3. Go to **Pixi Gallery** in your admin menu to create your first gallery.
-4. Use the shortcode `[pixi_gallery id="1"]` or the Elementor widget to embed it anywhere.
+4. Add the Pixi Image Gallery, Pixi Image Filter, or Pixi Custom Filter widget from the Elementor editor to embed it anywhere.
 
 == Frequently Asked Questions ==
 
@@ -64,6 +64,12 @@ No. The plugin uses lazy loading and optimized assets to keep your site fast.
 
 == Changelog ==
 
+= 1.0.25 =
+* Security/correctness hardening: fixed several escaping-function misuses, a broken WYSIWYG content field, an ignored "Title Tag" setting, and unescaped-URL leakage on the custom-filter widget
+* Full WordPress Coding Standards (WPCS) compliance pass, verified against the WordPress.org Plugin Check tool
+* Fixed text-domain mismatches so all strings are translatable under this plugin's textdomain
+* Updated Plugin URI and added a contributor
+
 = 1.0.24 =
 * Admin Dashboard improved
 
@@ -85,6 +91,9 @@ No. The plugin uses lazy loading and optimized assets to keep your site fast.
 * Initial release
 
 == Upgrade Notice ==
+
+= 1.0.25 =
+Recommended update — fixes several escaping and rendering bugs, including one that could silently strip HTML from your gallery content.
 
 = 1.0.6 =
 Recommended update — includes performance improvements and bug fixes.
