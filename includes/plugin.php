@@ -1,5 +1,9 @@
-<?php 
-
+<?php
+/**
+ * The main plugin bootstrap class.
+ *
+ * @package Pixi_Image_Gallery
+ */
 
 namespace Pixi_Image_Gallery;
 
@@ -46,9 +50,9 @@ final class Plugin {
 	 * @since 1.0.0
 	 * @access private
 	 * @static
-	 * @var \Elementor_Test_Addon\Plugin The single instance of the class.
+	 * @var \Pixi_Image_Gallery\Plugin The single instance of the class.
 	 */
-	private static $_instance = null;
+	private static $instance = null;
 
 	/**
 	 * Instance
@@ -58,15 +62,14 @@ final class Plugin {
 	 * @since 1.0.0
 	 * @access public
 	 * @static
-	 * @return \Elementor_Test_Addon\Plugin An instance of the class.
+	 * @return \Pixi_Image_Gallery\Plugin An instance of the class.
 	 */
 	public static function instance() {
 
-		if ( is_null( self::$_instance ) ) {
-			self::$_instance = new self();
+		if ( is_null( self::$instance ) ) {
+			self::$instance = new self();
 		}
-		return self::$_instance;
-
+		return self::$instance;
 	}
 
 	/**
@@ -80,12 +83,11 @@ final class Plugin {
 	 */
 	public function __construct() {
 
-		add_action( 'wp_ajax_pixi_dismiss_elementor_notice', [ $this, 'ajax_dismiss_elementor_notice' ] );
+		add_action( 'wp_ajax_pixi_dismiss_elementor_notice', array( $this, 'ajax_dismiss_elementor_notice' ) );
 
 		if ( $this->is_compatible() ) {
-			add_action( 'elementor/init', [ $this, 'init' ] );
+			add_action( 'elementor/init', array( $this, 'init' ) );
 		}
-
 	}
 
 	/**
@@ -106,7 +108,6 @@ final class Plugin {
 		update_user_meta( get_current_user_id(), 'pixi_dismissed_elementor_notice', 1 );
 
 		wp_send_json_success();
-
 	}
 
 	/**
@@ -119,26 +120,25 @@ final class Plugin {
 	 */
 	public function is_compatible() {
 
-		// Check if Elementor installed and activated
+		// Check if Elementor installed and activated.
 		if ( ! did_action( 'elementor/loaded' ) ) {
-			add_action( 'admin_notices', [ $this, 'admin_notice_missing_main_plugin' ] );
+			add_action( 'admin_notices', array( $this, 'admin_notice_missing_main_plugin' ) );
 			return false;
 		}
 
-		// Check for required Elementor version
+		// Check for required Elementor version.
 		if ( ! version_compare( ELEMENTOR_VERSION, self::MINIMUM_ELEMENTOR_VERSION, '>=' ) ) {
-			add_action( 'admin_notices', [ $this, 'admin_notice_minimum_elementor_version' ] );
+			add_action( 'admin_notices', array( $this, 'admin_notice_minimum_elementor_version' ) );
 			return false;
 		}
 
-		// Check for required PHP version
+		// Check for required PHP version.
 		if ( version_compare( PHP_VERSION, self::MINIMUM_PHP_VERSION, '<' ) ) {
-			add_action( 'admin_notices', [ $this, 'admin_notice_minimum_php_version' ] );
+			add_action( 'admin_notices', array( $this, 'admin_notice_minimum_php_version' ) );
 			return false;
 		}
 
 		return true;
-
 	}
 
 	/**
@@ -167,17 +167,17 @@ final class Plugin {
 			require_once ABSPATH . 'wp-admin/includes/plugin.php';
 		}
 
-		$all_plugins        = get_plugins();
+		$all_plugins         = get_plugins();
 		$elementor_installed = isset( $all_plugins['elementor/elementor.php'] );
 
 		if ( $elementor_installed ) {
-			$action_url = wp_nonce_url(
+			$action_url   = wp_nonce_url(
 				admin_url( 'plugins.php?action=activate&plugin=elementor/elementor.php' ),
 				'activate-plugin_elementor/elementor.php'
 			);
 			$button_label = __( 'Activate Elementor', 'pixi-image-gallery' );
 		} else {
-			$action_url = wp_nonce_url(
+			$action_url   = wp_nonce_url(
 				self_admin_url( 'update.php?action=install-plugin&plugin=elementor' ),
 				'install-plugin_elementor'
 			);
@@ -195,7 +195,7 @@ final class Plugin {
 
 		?>
 		<div class="notice notice-warning is-dismissible pixi-elementor-notice" data-nonce="<?php echo esc_attr( $dismiss_nonce ); ?>">
-			<p><?php echo $message; // phpcs:ignore -- built from escaped pieces above. ?></p>
+			<p><?php echo $message; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- built from escaped pieces above. ?></p>
 			<p>
 				<a href="<?php echo esc_url( $action_url ); ?>" class="button button-primary"><?php echo esc_html( $button_label ); ?></a>
 			</p>
@@ -212,7 +212,6 @@ final class Plugin {
 		} );
 		</script>
 		<?php
-
 	}
 
 	/**
@@ -235,11 +234,10 @@ final class Plugin {
 			esc_html__( '"%1$s" requires "%2$s" version %3$s or greater.', 'pixi-image-gallery' ),
 			'<strong>' . esc_html__( 'Pixi Image Gallery', 'pixi-image-gallery' ) . '</strong>',
 			'<strong>' . esc_html__( 'Elementor', 'pixi-image-gallery' ) . '</strong>',
-			 self::MINIMUM_ELEMENTOR_VERSION
+			self::MINIMUM_ELEMENTOR_VERSION
 		);
 
 		printf( '<div class="notice notice-warning is-dismissible"><p>%1$s</p></div>', $message ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- built from escaped pieces above.
-
 	}
 
 	/**
@@ -262,11 +260,10 @@ final class Plugin {
 			esc_html__( '"%1$s" requires "%2$s" version %3$s or greater.', 'pixi-image-gallery' ),
 			'<strong>' . esc_html__( 'Pixi Image Gallery', 'pixi-image-gallery' ) . '</strong>',
 			'<strong>' . esc_html__( 'PHP', 'pixi-image-gallery' ) . '</strong>',
-			 self::MINIMUM_PHP_VERSION
+			self::MINIMUM_PHP_VERSION
 		);
 
 		printf( '<div class="notice notice-warning is-dismissible"><p>%1$s</p></div>', $message ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- built from escaped pieces above.
-
 	}
 
 	/**
@@ -281,14 +278,13 @@ final class Plugin {
 	 */
 	public function init() {
 
-		add_action( 'elementor/widgets/register', [ $this, 'register_widgets' ] );
+		add_action( 'elementor/widgets/register', array( $this, 'register_widgets' ) );
 
-		add_action( 'elementor/elements/categories_registered', [$this, 'custom_pixi_widget_categories' ] );
+		add_action( 'elementor/elements/categories_registered', array( $this, 'custom_pixi_widget_categories' ) );
 
-		add_action( 'elementor/frontend/after_enqueue_styles', [$this, 'pixi_frontend_stylesheets'] );
+		add_action( 'elementor/frontend/after_enqueue_styles', array( $this, 'pixi_frontend_stylesheets' ) );
 
-		add_action( 'elementor/frontend/after_register_scripts', [$this , 'pixi_frontend_scripts'] );
-
+		add_action( 'elementor/frontend/after_register_scripts', array( $this, 'pixi_frontend_scripts' ) );
 	}
 
 	/**
@@ -300,24 +296,21 @@ final class Plugin {
 	 *
 	 * @param \Elementor\Widgets_Manager $widgets_manager Elementor widgets manager.
 	 */
-
 	public function register_widgets( $widgets_manager ) {
 
-		require_once( __DIR__ . '/widgets/pixi-gallery.php' );
-		require_once( __DIR__ . '/widgets/pixi-gallery-filter.php' );
-		require_once( __DIR__ . '/widgets/pixi-gallery-custom-filter.php' );
+		require_once __DIR__ . '/widgets/pixi-gallery.php';
+		require_once __DIR__ . '/widgets/pixi-gallery-filter.php';
+		require_once __DIR__ . '/widgets/pixi-gallery-custom-filter.php';
 
-		$widgets_manager->register( new \Pixi_Image_Gallery\pixi_image_gallery_lite() );
-		$widgets_manager->register( new \Pixi_Image_Gallery\pixi_image_gallery_filter() );
-		$widgets_manager->register( new \Pixi_Image_Gallery\pixi_image_gallery_custom_filter() );
-
+		$widgets_manager->register( new \Pixi_Image_Gallery\Pixi_Image_Gallery_Lite() );
+		$widgets_manager->register( new \Pixi_Image_Gallery\Pixi_Image_Gallery_Filter() );
+		$widgets_manager->register( new \Pixi_Image_Gallery\Pixi_Image_Gallery_Custom_Filter() );
 	}
 
 
 	/**
 	 * Enqueue/Registers styles.
 	 */
-
 	public function pixi_frontend_stylesheets() {
 		wp_enqueue_style( 'gallery-common-style', plugins_url( 'assets/css/common.css', __FILE__ ), array(), PIXI_IMAGE_GALLERY_VERSION );
 		wp_enqueue_style( 'bootstrap-style', plugins_url( 'assets/css/bootstrap.min.css', __FILE__ ), array(), PIXI_IMAGE_GALLERY_VERSION );
@@ -329,7 +322,6 @@ final class Plugin {
 	/**
 	 * Enqueue/Registers scripts.
 	 */
-
 	public function pixi_frontend_scripts() {
 		wp_enqueue_script( 'venobox', plugins_url( 'assets/js/venobox.min.js', __FILE__ ), array( 'jquery' ), PIXI_IMAGE_GALLERY_VERSION, true );
 		wp_enqueue_script( 'isotope', plugins_url( 'assets/js/isotope.pkgd.min.js', __FILE__ ), array( 'jquery' ), PIXI_IMAGE_GALLERY_VERSION, true );
@@ -342,28 +334,25 @@ final class Plugin {
 
 	/**
 	 * Register Custom Category
+	 *
+	 * @param \Elementor\Elements_Manager $elements_manager Elementor elements manager.
 	 */
 	public function custom_pixi_widget_categories( $elements_manager ) {
 
-		$categories = [];
+		$categories                  = array();
 		$categories['pixi-category'] =
-			[
-				'title'  => esc_html__( 'Pixi Image Gallery', 'pixi-image-gallery' ),
-				'icon'  => 'fa fa-plug'
-			];
+			array(
+				'title' => esc_html__( 'Pixi Image Gallery', 'pixi-image-gallery' ),
+				'icon'  => 'fa fa-plug',
+			);
 
 		$old_categories = $elements_manager->get_categories();
-		$categories = array_merge($categories, $old_categories);
+		$categories     = array_merge( $categories, $old_categories );
 
 		$set_categories = function ( $categories ) {
 			$this->categories = $categories;
 		};
 
 		$set_categories->call( $elements_manager, $categories );
-
 	}
-
-   
-    
-
 }

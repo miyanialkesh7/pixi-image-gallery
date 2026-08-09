@@ -1,0 +1,28 @@
+<?xml version="1.0"?>
+<ruleset name="Pixi Image Gallery">
+	<description>Coding standard for the Pixi Image Gallery plugin.</description>
+
+	<file>.</file>
+	<exclude-pattern>*/includes/assets/*</exclude-pattern>
+	<exclude-pattern>*/vendor/*</exclude-pattern>
+	<exclude-pattern>*/node_modules/*</exclude-pattern>
+
+	<arg value="sp"/>
+	<arg name="extensions" value="php"/>
+
+	<rule ref="WordPress">
+		<!--
+		The main bootstrap file (pixi-image-gallery-lite.php) and includes/plugin.php
+		are required by their current, published paths; renaming them to satisfy the
+		"class-{name}.php" file-naming convention would break every existing install.
+		The three Elementor widget files and class-pixi-admin-page.php follow this
+		plugin's established "one widget per short, descriptive filename" layout
+		instead of the WP-core class-file convention; renaming them is a larger,
+		separate change that isn't worth the churn for a formatting pass.
+		-->
+		<exclude name="WordPress.Files.FileName.InvalidClassFileName"/>
+	</rule>
+
+	<config name="minimum_supported_wp_version" value="5.0"/>
+	<config name="testVersion" value="7.4-"/>
+</ruleset>

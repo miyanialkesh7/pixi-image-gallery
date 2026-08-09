@@ -1,5 +1,4 @@
 <?php
-
 /**
  * Admin Dashboard Page
  *
@@ -15,6 +14,11 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit; // Exit if accessed directly.
 }
 
+/**
+ * Renders the "Pixi Gallery" top-level admin page.
+ *
+ * @since 1.0.0
+ */
 class Pixi_Image_Gallery_Admin_Page {
 
 	/**
@@ -73,7 +77,7 @@ class Pixi_Image_Gallery_Admin_Page {
 			return;
 		}
 
-		wp_register_style( 'pixi-admin-page', false );
+		wp_register_style( 'pixi-admin-page', false, array(), PIXI_IMAGE_GALLERY_VERSION );
 		wp_enqueue_style( 'pixi-admin-page' );
 		wp_add_inline_style( 'pixi-admin-page', $this->admin_inline_css() );
 	}
@@ -271,5 +275,4 @@ class Pixi_Image_Gallery_Admin_Page {
 			.pixi-upgrade-btn { margin-top: 6px; }
 		';
 	}
-
 }

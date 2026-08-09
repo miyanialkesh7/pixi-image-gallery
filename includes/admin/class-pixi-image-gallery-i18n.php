@@ -1,5 +1,4 @@
 <?php
-
 /**
  * Define the internationalization functionality
  *
@@ -24,7 +23,7 @@
  * @subpackage Pixi_Image_Gallery/includes
  * @author     Esrat Sultana <#>
  */
-class Pixi_Image_Gallery_i18n {
+class Pixi_Image_Gallery_I18n {
 
 
 	/**
@@ -39,9 +38,5 @@ class Pixi_Image_Gallery_i18n {
 			false,
 			dirname( dirname( plugin_basename( __FILE__ ) ) ) . '/languages/'
 		);
-
 	}
-
-
-
 }

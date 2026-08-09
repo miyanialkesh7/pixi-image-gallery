@@ -1,5 +1,4 @@
 <?php
-
 /**
  * The file that defines the core plugin class
  *
@@ -85,7 +84,7 @@ class Pixi_Image_Gallery {
 	 * Include the following files that make up the plugin:
 	 *
 	 * - Pixi_Image_Gallery_Loader. Orchestrates the hooks of the plugin.
-	 * - Pixi_Image_Gallery_i18n. Defines internationalization functionality.
+	 * - Pixi_Image_Gallery_I18n. Defines internationalization functionality.
 	 * - Pixi_Image_Gallery_Admin. Defines all hooks for the admin area.
 	 * - Pixi_Image_Gallery_Public. Defines all hooks for the public side of the site.
 	 *
@@ -101,28 +100,27 @@ class Pixi_Image_Gallery {
 		 * The class responsible for orchestrating the actions and filters of the
 		 * core plugin.
 		 */
-		require_once plugin_dir_path( dirname( __FILE__ ) ) . 'admin/class-pixi-image-gallery-loader.php';
+		require_once plugin_dir_path( __DIR__ ) . 'admin/class-pixi-image-gallery-loader.php';
 
 		/**
 		 * The class responsible for defining internationalization functionality
 		 * of the plugin.
 		 */
-		require_once plugin_dir_path( dirname( __FILE__ ) ) . 'admin/class-pixi-image-gallery-i18n.php';
+		require_once plugin_dir_path( __DIR__ ) . 'admin/class-pixi-image-gallery-i18n.php';
 
 		/**
 		 * The class responsible for the admin dashboard page
 		 * (required-plugin status + premium upgrade button).
 		 */
-		require_once plugin_dir_path( dirname( __FILE__ ) ) . 'admin/class-pixi-admin-page.php';
+		require_once plugin_dir_path( __DIR__ ) . 'admin/class-pixi-admin-page.php';
 
 		$this->loader = new Pixi_Image_Gallery_Loader();
-
 	}
 
 	/**
 	 * Define the locale for this plugin for internationalization.
 	 *
-	 * Uses the Pixi_Image_Gallery_i18n class in order to set the domain and to register the hook
+	 * Uses the Pixi_Image_Gallery_I18n class in order to set the domain and to register the hook
 	 * with WordPress.
 	 *
 	 * @since    1.0.0
@@ -130,10 +128,9 @@ class Pixi_Image_Gallery {
 	 */
 	private function set_locale() {
 
-		$plugin_i18n = new Pixi_Image_Gallery_i18n();
+		$plugin_i18n = new Pixi_Image_Gallery_I18n();
 
 		$this->loader->add_action( 'plugins_loaded', $plugin_i18n, 'load_plugin_textdomain' );
-
 	}
 
 	/**
@@ -148,7 +145,6 @@ class Pixi_Image_Gallery {
 	private function define_admin_page() {
 
 		new Pixi_Image_Gallery_Admin_Page();
-
 	}
 
 
@@ -191,5 +187,4 @@ class Pixi_Image_Gallery {
 	public function get_version() {
 		return $this->version;
 	}
-
 }
