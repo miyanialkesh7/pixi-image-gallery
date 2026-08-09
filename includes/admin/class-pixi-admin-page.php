@@ -156,7 +156,7 @@ class Pixi_Image_Gallery_Admin_Page {
 				<span class="pixi-status-badge <?php echo esc_attr( $status_class ); ?>"><?php echo esc_html( $status_label ); ?></span>
 			</td>
 			<td class="pixi-req-action">
-				<?php echo $action_html; // phpkcs:ignore -- built from safe values above. ?>
+				<?php echo $action_html; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- built from esc_url()/esc_html() pieces above. ?>
 			</td>
 		</tr>
 		<?php

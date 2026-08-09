@@ -1,6 +1,15 @@
-<?php 
-// Register Custom Post Type pixi gallery items
-function create_pixigalleryitems_cpt() {
+<?php
+
+if ( ! defined( 'ABSPATH' ) ) {
+	exit; // Exit if accessed directly.
+}
+
+/**
+ * Register the "pixi_gallery_items" custom post type.
+ *
+ * @since 1.0.0
+ */
+function pixi_create_gallery_items_cpt() {
 
 	$labels = array(
 		'name' => _x( 'Pixi Gallerys', 'Post Type General Name', 'pixi-image-gallery' ),
@@ -33,7 +42,7 @@ function create_pixigalleryitems_cpt() {
 	);
 	$args = array(
 		'label' => __( 'pixi gallery items', 'pixi-image-gallery' ),
-		'description' => __( '', 'pixi-image-gallery' ),
+		'description' => '',
 		'labels' => $labels,
 		'menu_icon' => 'dashicons-format-gallery',
 		'supports' => array('title', 'editor', 'thumbnail'),
@@ -55,10 +64,14 @@ function create_pixigalleryitems_cpt() {
 	register_post_type( 'pixi_gallery_items', $args );
 
 }
-add_action( 'init', 'create_pixigalleryitems_cpt', 0 );
+add_action( 'init', 'pixi_create_gallery_items_cpt', 0 );
 
-// Register Taxonomy Category
-function create_category_tax() {
+/**
+ * Register the "pixi_gallery_cat" taxonomy for the gallery items post type.
+ *
+ * @since 1.0.0
+ */
+function pixi_create_gallery_category_taxonomy() {
 
 	$labels = array(
 		'name'              => _x( 'Categories', 'taxonomy general name', 'pixi-image-gallery' ),
@@ -75,7 +88,7 @@ function create_category_tax() {
 	);
 	$args = array(
 		'labels' => $labels,
-		'description' => __( '', 'pixi-image-gallery' ),
+		'description' => '',
 		'hierarchical' => true,
 		'public' => true,
 		'publicly_queryable' => true,
@@ -87,114 +100,35 @@ function create_category_tax() {
 		'show_admin_column' => true,
 		'show_in_rest' => true,
 	);
-	register_taxonomy( 'pixi_gallery_cat', array('pixi_gallery_items'), $args );
+	register_taxonomy( 'pixi_gallery_cat', array( 'pixi_gallery_items' ), $args );
 
 }
-add_action( 'init', 'create_category_tax' );
-
-//  Create Custom post
-// function pixi_gallery_custom_post_type() {
-//     register_post_type('pixi_gallery_items',
-//         array(
-//             'labels'      => array(
-//                 'name'          => __('Pixi Gallerys', 'pixi-image-gallery'),
-//                 'singular_name' => __('Pixi Gallery', 'pixi-image-gallery'),
-//             ),
-//                 'public'      => true,
-//                 'has_archive' => true,
-//                 'supports'      => array( 'title', 'editor', 'thumbnail' ),
-//         )
-//     );
-// }
-// add_action('init', 'pixi_gallery_custom_post_type');
-
-
-// Creat Taxonomoy
-// function pixi_img_gallery_taxonomy() {
-//     $args = array(
-//         'label'        => __( 'Category', 'pixi-image-gallery' ),
-//         'public'       => true,
-//         'rewrite'      => false,
-//         'hierarchical' => true
-//     );
-     
-//     register_taxonomy( 'pixi_gallery_cat', 'pixi_gallery_items', $args );
-// }
-// add_action( 'init', 'pixi_img_gallery_taxonomy', 0 );
-
-
+add_action( 'init', 'pixi_create_gallery_category_taxonomy' );
 
 /**
- * Render  Custom POst type fucntion
+ * Build a slug => name map of all "pixi_gallery_cat" terms.
+ *
+ * Used to populate the category filter control on the custom-filter widget.
+ *
+ * @since 1.0.0
+ * @return array Term slug => term name pairs.
  */
+function pixi_custom_taxonomy_list() {
+	$taxonomy_name = 'pixi_gallery_cat';
+	$elements      = get_terms(
+		array(
+			'taxonomy'   => $taxonomy_name,
+			'hide_empty' => false,
+		)
+	);
 
-function pixi_custom_taxonomy_list( ) {
-    $taxonomy_name = 'pixi_gallery_cat';
-    $elements = get_terms( $taxonomy_name, array('hide_empty' => false) );
+	$cpt_cat_array = array();
 
-    $cpt_cat_array = array();
+	if ( ! empty( $elements ) && ! is_wp_error( $elements ) ) {
+		foreach ( $elements as $element ) {
+			$cpt_cat_array[ $element->slug ] = $element->name;
+		}
+	}
 
-    if ( !empty($elements) ) {
-        foreach ( $elements as $element ) {
-
-            $info = get_term($element, $taxonomy_name);
-            $cpt_cat_array[ $info->slug ] = $info->name;
-        }
-    }
-
-    return $cpt_cat_array;
+	return $cpt_cat_array;
 }
-
-// 
-
-// function pixi_taxonomy_name( ) {
-//     $taxonomy_name = 'pixi_gallery_cat';
-//     $elements =  wp_get_post_terms(get_the_ID(), $taxonomy_name, array('hide_empty' => false) );
-//     $cpt_cat_array = array();
-
-//     if ( !empty($elements) ) {
-//         foreach ( $elements as $element ) {
-
-//             $info = get_term($element, $taxonomy_name);
-//             $cpt_cat_array[ $info->slug ] = $info->name;
-//         }
-//     }
-
-//     return $cpt_cat_array;
-// }
-
-	
-// cusotm post type taxonomy lits
-
-
-// function pixi_taxonomy_lists (){
-//     $taxonomy_name = 'pixi_gallery_cat';
-
-//     $terms = get_the_terms( get_the_ID(),$taxonomy_name, array('hide_empty' => false) );
-
-//     if ($terms && ! is_wp_error($terms)) :
-//         $tslugs_arr = array();
-
-//         foreach ($terms as $term) {
-//             $tslugs_arr[$term->term_id] = $term->slug;
-//         }
-//         return $tslugs_arr;
-//     endif;
-
-// }
-    
-    // function pixi_taxonomy_lists (){
-    // $taxonomy_name = 'pixi_gallery_cat';
-
-    // $terms = get_the_terms( get_the_ID(),$taxonomy_name, array('hide_empty' => false) );
-
-    // if ($terms && ! is_wp_error($terms)) :
-    //     $tslugs_arr = array();
-
-    //     foreach ($terms as $term) {
-    //         $tslugs_arr[$term->term_id] = $term->slug;
-    //     }
-    //     return join( " ", $tslugs_arr);
-    // endif;
-
-    // }

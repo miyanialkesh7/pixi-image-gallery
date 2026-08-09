@@ -597,14 +597,17 @@ class pixi_image_gallery_custom_filter extends \Elementor\Widget_Base {
 
 	}
 
-	public function get_portfolio_tags($post_id){
-		$gallery_tags = get_the_terms($post_id,'pixi_gallery_cat');
-		$gallery_array = [];
-		foreach($gallery_tags as $gallery_item){
-			$gallery_array[$gallery_item->term_id] = $gallery_item->slug;
+	public function get_portfolio_tags( $post_id ) {
+		$gallery_tags  = get_the_terms( $post_id, 'pixi_gallery_cat' );
+		$gallery_array = array();
+
+		if ( ! empty( $gallery_tags ) && ! is_wp_error( $gallery_tags ) ) {
+			foreach ( $gallery_tags as $gallery_item ) {
+				$gallery_array[ $gallery_item->term_id ] = $gallery_item->slug;
+			}
 		}
 
-		return join(' ',$gallery_array);
+		return join( ' ', $gallery_array );
 	}
 
 
@@ -659,28 +662,24 @@ class pixi_image_gallery_custom_filter extends \Elementor\Widget_Base {
 		<!-- Start Portfolio here -->
 		<div class="pixi-portfolio">
 				<div class="pixi-filter">
-					<?php 
-					if ( 'yes' === $settings['enable_filter'] ) { 
-						?>
-						<button class="active" data-filter="*"><?php echo esc_html($settings['all_title'],'pixi-image-gallery');?></button>
-						
-					<?php } ?>
-					
-					<?php 
-					$cat_item = $settings['cat_list'];
-
-                    foreach ($cat_item as $key => $cat): 
-						$term = get_term_by('slug', 'pixi_gallery_cat', 'pixi_gallery_items');
-						?>
-						<button data-filter=".<?php echo esc_attr($cat); ?>"><?php echo esc_html($cat); ?></button>
 					<?php
-                    endforeach;
+					if ( 'yes' === $settings['enable_filter'] ) {
+						?>
+						<button class="active" data-filter="*"><?php echo esc_html( $settings['all_title'] ); ?></button>
 
+					<?php } ?>
 
-				?>
-					
-					
-				</div>                       
+					<?php
+					$cat_item      = $settings['cat_list'];
+					$cat_name_list = pixi_custom_taxonomy_list();
+
+					foreach ( $cat_item as $cat ) :
+						$cat_label = isset( $cat_name_list[ $cat ] ) ? $cat_name_list[ $cat ] : $cat;
+						?>
+						<button data-filter=".<?php echo esc_attr( $cat ); ?>"><?php echo esc_html( $cat_label ); ?></button>
+					<?php endforeach; ?>
+
+				</div>
 
 
 				<div class="row pixi-grid pixi-grid2 pixi-gallery-wrapper <?php echo esc_attr($settings['column_gap']); ?>">
@@ -690,36 +689,36 @@ class pixi_image_gallery_custom_filter extends \Elementor\Widget_Base {
 						$pixi_loop->the_post();
 
 						$portfolio_tags = $this->get_portfolio_tags(get_the_ID());
-							
+
 						?>
 
 						<div class="<?php echo esc_attr($portfolio_tags ) ;?> col-xl-<?php echo esc_attr($settings['column_option']); ?> col-lg-<?php echo esc_attr($settings['column_option']); ?>  col-md-6 grid-item  ">
 
 							<div class="pixi-inner-item">
-								<?php if ('media' == $settings['link_option'] ){ ?>
-									<a data-gall="pixiGallery"  class="port_popup img-fluid" href="<?php echo esc_url(the_post_thumbnail_url('large'),'pixi-image-gallery');?>">
+								<?php if ( 'media' === $settings['link_option'] ) { ?>
+									<a data-gall="pixiGallery"  class="port_popup img-fluid" href="<?php echo esc_url( get_the_post_thumbnail_url( get_the_ID(), 'large' ) ); ?>">
 								<?php } else { ?>
-									<a target="_blank" href="<?php echo esc_url(the_permalink(),'pixi-image-gallery');?>">
+									<a target="_blank" href="<?php echo esc_url( get_permalink() ); ?>">
 								<?php } ?>
 
-									<div class="<?php echo esc_attr($effect,'pixi-image-gallery');?>">
-										<img src="<?php echo esc_url(the_post_thumbnail_url('large'),'pixi-image-gallery');?>" 
-										alt="<?php the_title_attribute()?>"  class="img-fluid">
+									<div class="<?php echo esc_attr( $effect ); ?>">
+										<img src="<?php echo esc_url( get_the_post_thumbnail_url( get_the_ID(), 'large' ) ); ?>"
+										alt="<?php the_title_attribute(); ?>"  class="img-fluid">
 									</div>
 
-									<?php if('yes' === $show_content):?>
+									<?php if ( 'yes' === $show_content ) : ?>
 
 									<div class="inner-content">
-										<h3><?php the_title();?></h3>
-										<?php the_content();?>
+										<h3><?php the_title(); ?></h3>
+										<?php the_content(); ?>
 									</div>
 									<?php endif; ?>
 								</a>
 							</div>
-						</div> 
+						</div>
 						<?php
-					   endwhile; 
-					  wp_reset_query();
+					   endwhile;
+					  wp_reset_postdata();
 					?>
 			</div>
 		</div>

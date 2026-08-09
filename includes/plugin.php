@@ -153,7 +153,10 @@ final class Plugin {
 	 */
 	public function admin_notice_missing_main_plugin() {
 
-		if ( isset( $_GET['activate'] ) ) unset( $_GET['activate'] );
+		// Not a form submission and no state change; only clearing a local copy of the query var.
+		if ( isset( $_GET['activate'] ) ) { // phpcs:ignore WordPress.Security.NonceVerification.Recommended
+			unset( $_GET['activate'] );
+		}
 
 		// Respect a permanent per-user dismissal.
 		if ( get_user_meta( get_current_user_id(), 'pixi_dismissed_elementor_notice', true ) ) {
@@ -172,13 +175,13 @@ final class Plugin {
 				admin_url( 'plugins.php?action=activate&plugin=elementor/elementor.php' ),
 				'activate-plugin_elementor/elementor.php'
 			);
-			$button_label = esc_html__( 'Activate Elementor', 'pixi-image-gallery' );
+			$button_label = __( 'Activate Elementor', 'pixi-image-gallery' );
 		} else {
 			$action_url = wp_nonce_url(
 				self_admin_url( 'update.php?action=install-plugin&plugin=elementor' ),
 				'install-plugin_elementor'
 			);
-			$button_label = esc_html__( 'Install Elementor', 'pixi-image-gallery' );
+			$button_label = __( 'Install Elementor', 'pixi-image-gallery' );
 		}
 
 		$message = sprintf(
@@ -194,7 +197,7 @@ final class Plugin {
 		<div class="notice notice-warning is-dismissible pixi-elementor-notice" data-nonce="<?php echo esc_attr( $dismiss_nonce ); ?>">
 			<p><?php echo $message; // phpcs:ignore -- built from escaped pieces above. ?></p>
 			<p>
-				<a href="<?php echo esc_url( $action_url ); ?>" class="button button-primary"><?php echo $button_label; ?></a>
+				<a href="<?php echo esc_url( $action_url ); ?>" class="button button-primary"><?php echo esc_html( $button_label ); ?></a>
 			</p>
 		</div>
 		<script>
@@ -222,7 +225,10 @@ final class Plugin {
 	 */
 	public function admin_notice_minimum_elementor_version() {
 
-		if ( isset( $_GET['activate'] ) ) unset( $_GET['activate'] );
+		// Not a form submission and no state change; only clearing a local copy of the query var.
+		if ( isset( $_GET['activate'] ) ) { // phpcs:ignore WordPress.Security.NonceVerification.Recommended
+			unset( $_GET['activate'] );
+		}
 
 		$message = sprintf(
 			/* translators: 1: Plugin name 2: Elementor 3: Required Elementor version */
@@ -232,7 +238,7 @@ final class Plugin {
 			 self::MINIMUM_ELEMENTOR_VERSION
 		);
 
-		printf( '<div class="notice notice-warning is-dismissible"><p>%1$s</p></div>', $message );
+		printf( '<div class="notice notice-warning is-dismissible"><p>%1$s</p></div>', $message ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- built from escaped pieces above.
 
 	}
 
@@ -246,7 +252,10 @@ final class Plugin {
 	 */
 	public function admin_notice_minimum_php_version() {
 
-		if ( isset( $_GET['activate'] ) ) unset( $_GET['activate'] );
+		// Not a form submission and no state change; only clearing a local copy of the query var.
+		if ( isset( $_GET['activate'] ) ) { // phpcs:ignore WordPress.Security.NonceVerification.Recommended
+			unset( $_GET['activate'] );
+		}
 
 		$message = sprintf(
 			/* translators: 1: Plugin name 2: PHP 3: Required PHP version */
@@ -256,7 +265,7 @@ final class Plugin {
 			 self::MINIMUM_PHP_VERSION
 		);
 
-		printf( '<div class="notice notice-warning is-dismissible"><p>%1$s</p></div>', $message );
+		printf( '<div class="notice notice-warning is-dismissible"><p>%1$s</p></div>', $message ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- built from escaped pieces above.
 
 	}
 
@@ -306,38 +315,35 @@ final class Plugin {
 
 
 	/**
-	 * Enqueue/Registers styles
+	 * Enqueue/Registers styles.
 	 */
 
-	function pixi_frontend_stylesheets() {
-		wp_enqueue_style( 'gallery-common-style', plugins_url( 'assets/css/common.css', __FILE__ ) );
-		wp_enqueue_style( 'bootstrap-style', plugins_url( 'assets/css/bootstrap.min.css', __FILE__ ) );
-		// enequeue files
-		wp_enqueue_style( 'animate', plugins_url( 'assets/css/animate.css', __FILE__ ) );
-		wp_enqueue_style( 'venobox', plugins_url( 'assets/css/venobox.min.css', __FILE__ ) );
+	public function pixi_frontend_stylesheets() {
+		wp_enqueue_style( 'gallery-common-style', plugins_url( 'assets/css/common.css', __FILE__ ), array(), PIXI_IMAGE_GALLERY_VERSION );
+		wp_enqueue_style( 'bootstrap-style', plugins_url( 'assets/css/bootstrap.min.css', __FILE__ ), array(), PIXI_IMAGE_GALLERY_VERSION );
+		wp_enqueue_style( 'animate', plugins_url( 'assets/css/animate.css', __FILE__ ), array(), PIXI_IMAGE_GALLERY_VERSION );
+		wp_enqueue_style( 'venobox', plugins_url( 'assets/css/venobox.min.css', __FILE__ ), array(), PIXI_IMAGE_GALLERY_VERSION );
 	}
 
 
-	/**	
-	 * Enqueue/Registers scripts
+	/**
+	 * Enqueue/Registers scripts.
 	 */
-	
-	function pixi_frontend_scripts() {
-		wp_enqueue_script( 'venobox', plugins_url( 'assets/js/venobox.min.js', __FILE__ ), [ 'jquery' ] );
-		wp_enqueue_script( 'isotope', plugins_url( 'assets/js/isotope.pkgd.min.js', __FILE__ ), [ 'jquery' ] );
-		wp_enqueue_script( 'image-loaded', plugins_url( 'assets/js/imagesloaded.pkgd.min.js', __FILE__ ), [ 'isotope','jquery' ] );
-		wp_enqueue_script( 'pixi-filter', plugins_url( 'assets/js/pixi-filter-gallery.js', __FILE__ ),[ 'isotope','jquery','image-loaded' ] );
-		wp_enqueue_script( 'pixi-custom-post-filter', plugins_url( 'assets/js/pixi-custom-filter-gallery.js', __FILE__ ,[ 'isotope','jquery','image-loaded' ] ) );
-		wp_enqueue_script( 'main-scripts', plugins_url( 'assets/js/main.js', __FILE__ ) );
-		wp_enqueue_script( 'popup-script', plugins_url( 'assets/js/popup-script.js', __FILE__ ) );
+
+	public function pixi_frontend_scripts() {
+		wp_enqueue_script( 'venobox', plugins_url( 'assets/js/venobox.min.js', __FILE__ ), array( 'jquery' ), PIXI_IMAGE_GALLERY_VERSION, true );
+		wp_enqueue_script( 'isotope', plugins_url( 'assets/js/isotope.pkgd.min.js', __FILE__ ), array( 'jquery' ), PIXI_IMAGE_GALLERY_VERSION, true );
+		wp_enqueue_script( 'image-loaded', plugins_url( 'assets/js/imagesloaded.pkgd.min.js', __FILE__ ), array( 'isotope', 'jquery' ), PIXI_IMAGE_GALLERY_VERSION, true );
+		wp_enqueue_script( 'pixi-filter', plugins_url( 'assets/js/pixi-filter-gallery.js', __FILE__ ), array( 'isotope', 'jquery', 'image-loaded' ), PIXI_IMAGE_GALLERY_VERSION, true );
+		wp_enqueue_script( 'pixi-custom-post-filter', plugins_url( 'assets/js/pixi-custom-filter-gallery.js', __FILE__ ), array( 'isotope', 'jquery', 'image-loaded' ), PIXI_IMAGE_GALLERY_VERSION, true );
+		wp_enqueue_script( 'main-scripts', plugins_url( 'assets/js/main.js', __FILE__ ), array( 'jquery' ), PIXI_IMAGE_GALLERY_VERSION, true );
+		wp_enqueue_script( 'popup-script', plugins_url( 'assets/js/popup-script.js', __FILE__ ), array( 'jquery' ), PIXI_IMAGE_GALLERY_VERSION, true );
 	}
 
 	/**
 	 * Register Custom Category
 	 */
-
-
-	function custom_pixi_widget_categories( $elements_manager ) {
+	public function custom_pixi_widget_categories( $elements_manager ) {
 
 		$categories = [];
 		$categories['pixi-category'] =

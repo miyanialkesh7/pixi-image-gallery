@@ -741,55 +741,54 @@ class pixi_image_gallery_lite extends \Elementor\Widget_Base {
 		
 		?>
 		<div class="pixi-gallery-wrapper">
-			<div class="gallery-inner gallery-columns-<?php echo esc_attr($settings['column_option']); ?> ">
+			<div class="gallery-inner gallery-columns-<?php echo esc_attr( $settings['column_option'] ); ?> ">
 
-				<?php foreach($settings['gallery_lists'] as $gallery_item){
-					?>
-					<div class="pixi-inner-item elementor-repeater-item-<?php echo esc_attr( $gallery_item['_id'] )?>">
-						<?php if ('media' == $gallery_item['link_option'] ){ ?>
-							<a data-gall="pixiGallery"  class="port_popup img-fluid" href="<?php echo esc_url($gallery_item['widget_image']['url'],'pixi-image-gallery');?>">
+				<?php foreach ( $settings['gallery_lists'] as $gallery_item ) { ?>
+					<div class="pixi-inner-item elementor-repeater-item-<?php echo esc_attr( $gallery_item['_id'] ); ?>">
+						<?php if ( 'media' === $gallery_item['link_option'] ) { ?>
+							<a data-gall="pixiGallery" class="port_popup img-fluid" href="<?php echo esc_url( $gallery_item['widget_image']['url'] ); ?>">
 						<?php } else { ?>
-							<a target="_blank" href="<?php echo esc_url($gallery_item['widget_link']['url'],'pixi-image-gallery');?>">
+							<a target="_blank" href="<?php echo esc_url( $gallery_item['widget_link']['url'] ); ?>">
 						<?php } ?>
-							<div class="gallery-single-item <?php echo esc_attr($effect,'pixi-image-gallery');?> <?php echo esc_attr($layout,'pixi-image-gallery');?>">
+							<div class="gallery-single-item <?php echo esc_attr( $effect ); ?> <?php echo esc_attr( $layout ); ?>">
 								<div class="gallery-single-item-img">
-									<img src="<?php echo esc_url($gallery_item['widget_image']['url'],'pixi-image-gallery');?>" 
-										alt="<?php the_title_attribute()?>"  class="img-fluid">
-								</div>	
+									<img src="<?php echo esc_url( $gallery_item['widget_image']['url'] ); ?>"
+										alt="<?php the_title_attribute(); ?>" class="img-fluid">
+								</div>
 
-								<?php 	if ( 'yes' === $gallery_item['show_content'] ) { ?>
+								<?php if ( 'yes' === $gallery_item['show_content'] ) { ?>
 									<div class="pixi-content">
-									<?php 
+									<?php
 										if ( ! empty( $gallery_item['title'] ) ) {
 
-											// Allowed tags for safety
-											$allowed_tags = ['h1','h2','h3','h4','h5','h6','div','span'];
-											$tag = in_array( $tag, $allowed_tags ) ? $tag : 'h4';
+											// Allowed tags for the heading, falling back to h4 for anything unexpected.
+											$allowed_tags = array( 'h1', 'h2', 'h3', 'h4', 'h5', 'h6', 'div', 'span' );
+											$tag          = isset( $gallery_item['heading_tag'] ) && in_array( $gallery_item['heading_tag'], $allowed_tags, true ) ? $gallery_item['heading_tag'] : 'h4';
 
-											// Reset attributes (VERY IMPORTANT to avoid duplicate classes)
-											$this->remove_render_attribute( 'title_' . $index );
+											// Reset attributes (VERY IMPORTANT to avoid duplicate classes).
+											$this->remove_render_attribute( 'title_' . $gallery_item['_id'] );
 
-											// Add ONLY one class
+											// Add ONLY one class.
 											$this->add_render_attribute(
-												'title_' . $index,
-												[
+												'title_' . $gallery_item['_id'],
+												array(
 													'class' => 'heading-title',
-													'title' => $gallery_item['title'], // optional
-												]
+													'title' => $gallery_item['title'],
+												)
 											);
 
-											// Render
+											// Render. get_render_attribute_string() output is escaped internally by Elementor.
 											echo sprintf(
 												'<%1$s %2$s>%3$s</%1$s>',
 												esc_html( $tag ),
-												$this->get_render_attribute_string( 'title_' . $index ),
+												$this->get_render_attribute_string( 'title_' . $gallery_item['_id'] ), // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
 												esc_html( $gallery_item['title'] )
 											);
 										}
 										?>
 
-										<?php if(!empty($gallery_item['content']))  { ?>
-											<p><?php echo wp_kses($gallery_item['content'],'pixi-image-gallery');?></p>
+										<?php if ( ! empty( $gallery_item['content'] ) ) { ?>
+											<p><?php echo wp_kses_post( $gallery_item['content'] ); ?></p>
 										<?php } ?>
 									</div>
 								<?php } ?>

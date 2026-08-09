@@ -887,33 +887,33 @@ class pixi_image_gallery_filter extends \Elementor\Widget_Base {
 
 	
 
-		$dynamic_id = rand(2345,565079);
+		$dynamic_id = wp_rand( 2345, 565079 );
 		?>
 
 		<!-- Start Portfolio here -->
-		<div class="pixi-portfolio" id="pixi-<?php echo esc_attr($dynamic_id);?>">
+		<div class="pixi-portfolio" id="pixi-<?php echo esc_attr( $dynamic_id ); ?>">
 				<div class="pixi-filter">
-					<?php 
-					if ( 'yes' === $settings['enable_filter'] ) { 
+					<?php
+					if ( 'yes' === $settings['enable_filter'] ) {
 						?>
-						<button class="active" data-filter="*"><?php echo esc_html($settings['all_title'],'pixi-image-gallery');?></button>
-						
-				
-					
-					<?php foreach($settings['filter_lists'] as $filter_item){ 
+						<button class="active" data-filter="*"><?php echo esc_html( $settings['all_title'] ); ?></button>
+
+
+
+					<?php foreach($settings['filter_lists'] as $filter_item){
 						$remove_space_filter = str_replace(' ', '', $filter_item['filter_name']);
 
 						$final_filter_name = str_replace(',', ' ', $remove_space_filter);
 
 						?>
-						<button data-filter=".<?php echo esc_attr($final_filter_name,'pixi-image-gallery')?>"><?php echo esc_html($filter_item['filter_name'],'pixi-image-gallery');?></button>
+						<button data-filter=".<?php echo esc_attr( $final_filter_name ); ?>"><?php echo esc_html( $filter_item['filter_name'] ); ?></button>
 					<?php } }?>
-				</div>                       
+				</div>
 
 
 				<div class="row pixi-grid pixi-gallery-wrapper <?php echo esc_attr($settings['column_gap']); ?>">
-				<?php foreach($settings['gallery_lists'] as $gallery_item){ 
-						
+				<?php foreach($settings['gallery_lists'] as $gallery_item){
+
 						$control_name_lists = explode(", ", $gallery_item['control_name']);
 
 						$control_single_name = implode(" " ,$control_name_lists);
@@ -924,36 +924,39 @@ class pixi_image_gallery_filter extends \Elementor\Widget_Base {
 
 					?>
 
-					<?php 
+					<?php
+						// Reset per-iteration so a previous item's style doesn't leak onto this one.
+						$layout_class = '';
+
 						if('style-2' == $gallery_item['layout_style']){
 							$layout_class= "hover-content-style";
 						}
-				
+
 						if('style-3' == $gallery_item['layout_style']){
 							$layout_class= "overlay-content-style";
 						}
 					?>
 
-					<div class="col-xl-<?php echo esc_attr($settings['column_option']); ?> col-lg-<?php echo esc_attr($settings['column_option']); ?>  col-md-<?php echo esc_attr($settings['column_option']); ?> grid-item <?php echo esc_attr($new_str_name,'pixi-image-gallery'); ?> elementor-repeater-item-<?php echo esc_attr( $gallery_item['_id'] )?>">
+					<div class="col-xl-<?php echo esc_attr($settings['column_option']); ?> col-lg-<?php echo esc_attr($settings['column_option']); ?>  col-md-<?php echo esc_attr($settings['column_option']); ?> grid-item <?php echo esc_attr( $new_str_name ); ?> elementor-repeater-item-<?php echo esc_attr( $gallery_item['_id'] ); ?>">
 
-						<div class="pixi-inner-item <?php echo esc_attr($layout_class,'pixi-image-gallery');?>">
+						<div class="pixi-inner-item <?php echo esc_attr( $layout_class ); ?>">
 							<?php if ('media' == $gallery_item['link_option'] ){ ?>
-								<a data-gall="pixiGallery"  class="port_popup img-fluid" href="<?php echo esc_url($gallery_item['widget_image']['url'],'pixi-image-gallery');?>">
+								<a data-gall="pixiGallery"  class="port_popup img-fluid" href="<?php echo esc_url( $gallery_item['widget_image']['url'] ); ?>">
 							<?php } else { ?>
-								<a target="_blank" href="<?php echo esc_url($gallery_item['widget_link']['url'],'pixi-image-gallery');?>">
+								<a target="_blank" href="<?php echo esc_url( $gallery_item['widget_link']['url'] ); ?>">
 							<?php } ?>
-								<div class="pixi-inner-img <?php echo esc_attr($effect,'pixi-image-gallery');?> ">
-									<img src="<?php echo esc_url($gallery_item['widget_image']['url'],'pixi-image-gallery');?>" 
-									alt="<?php the_title_attribute()?>"  class="img-fluid">
+								<div class="pixi-inner-img <?php echo esc_attr( $effect ); ?> ">
+									<img src="<?php echo esc_url( $gallery_item['widget_image']['url'] ); ?>"
+									alt="<?php the_title_attribute(); ?>"  class="img-fluid">
 
 										<div class="pixi-inner-content">
-											<h4><?php echo esc_html($gallery_item['content_title'],'pixi-image-gallery');?></h4>
-											<p><?php echo esc_html($gallery_item['content_desc'],'pixi-image-gallery');?></p>
+											<h4><?php echo esc_html( $gallery_item['content_title'] ); ?></h4>
+											<p><?php echo esc_html( $gallery_item['content_desc'] ); ?></p>
 										</div>
 								</div>
 							</a>
 						</div>
-					</div> 
+					</div>
 					<?php } ?>
 			</div>
 		</div>
