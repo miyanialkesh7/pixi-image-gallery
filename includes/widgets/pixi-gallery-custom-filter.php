@@ -145,7 +145,7 @@ class Pixi_Image_Gallery_Custom_Filter extends \Elementor\Widget_Base {
 		$this->add_responsive_control(
 			'custom_column_gap',
 			array(
-				'label'      => esc_html__( 'Custom Column Gap', 'eduhash-toolkit' ),
+				'label'      => esc_html__( 'Custom Column Gap', 'pixi-image-gallery' ),
 				'type'       => \Elementor\Controls_Manager::SLIDER,
 				'size_units' => array( 'px', '%' ),
 				'default'    => array(
