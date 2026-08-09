@@ -20,7 +20,6 @@ if ( ! defined( 'ABSPATH' ) ) {
  * @since 1.0.0
  */
 class Pixi_Image_Gallery_Admin_Page {
-
 	/**
 	 * Slug used for the admin menu page.
 	 *
@@ -44,7 +43,6 @@ class Pixi_Image_Gallery_Admin_Page {
 	 * @since 1.0.0
 	 */
 	public function register_admin_menu() {
-
 		add_menu_page(
 			esc_html__( 'Pixi Image Gallery', 'pixi-image-gallery' ),
 			esc_html__( 'Pixi Gallery', 'pixi-image-gallery' ),
@@ -72,7 +70,6 @@ class Pixi_Image_Gallery_Admin_Page {
 	 * @param string $hook Current admin page hook.
 	 */
 	public function enqueue_admin_assets( $hook ) {
-
 		if ( strpos( $hook, self::MENU_SLUG ) === false ) {
 			return;
 		}
@@ -115,7 +112,6 @@ class Pixi_Image_Gallery_Admin_Page {
 	 * @since 1.0.0
 	 */
 	private function render_elementor_status_row() {
-
 		if ( $this->is_elementor_active() ) {
 			$status_label = esc_html__( 'Active', 'pixi-image-gallery' );
 			$status_class = 'pixi-status--active';
@@ -172,7 +168,6 @@ class Pixi_Image_Gallery_Admin_Page {
 	 * @since 1.0.0
 	 */
 	private function render_upgrade_section() {
-
 		if ( ! function_exists( 'pxel_fs' ) ) {
 			return;
 		}
@@ -213,7 +208,6 @@ class Pixi_Image_Gallery_Admin_Page {
 	 * @since 1.0.0
 	 */
 	public function render_admin_page() {
-
 		if ( ! current_user_can( 'manage_options' ) ) {
 			return;
 		}

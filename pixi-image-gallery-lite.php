@@ -14,7 +14,6 @@
  * Requires Plugins: elementor
  *
  * Text Domain: pixi-image-gallery
- * Domain Path:       /languages
  *
  * @package Pixi_Image_Gallery
  */
@@ -36,7 +35,6 @@ define( 'PIXI_IMAGE_GALLERY_VERSION', '1.0.24' );
  * @since 1.0.0
  */
 function pixi_image_gallery() {
-
 	// Load plugin file.
 	require_once __DIR__ . '/includes/plugin.php';
 
@@ -45,34 +43,9 @@ function pixi_image_gallery() {
 }
 add_action( 'plugins_loaded', 'pixi_image_gallery' );
 
-
-
 /**
- * The code that runs during plugin activation.
- * This action is documented in includes/class-pixi-image-gallery-activator.php
- */
-function activate_pixi_image_gallery() {
-	require_once plugin_dir_path( __FILE__ ) . 'includes/admin/class-pixi-image-gallery-activator.php';
-	Pixi_Image_Gallery_Activator::activate();
-}
-
-/**
- * The code that runs during plugin deactivation.
- * This action is documented in includes/class-pixi-image-gallery-deactivator.php
- */
-function deactivate_pixi_image_gallery() {
-	require_once plugin_dir_path( __FILE__ ) . 'includes/admin/class-pixi-image-gallery-deactivator.php';
-	Pixi_Image_Gallery_Deactivator::deactivate();
-}
-
-register_activation_hook( __FILE__, 'activate_pixi_image_gallery' );
-register_deactivation_hook( __FILE__, 'deactivate_pixi_image_gallery' );
-
-
-
-/**
- * The core plugin class that is used to define internationalization,
- * admin-specific hooks, and public-facing site hooks.
+ * The core plugin class that is used to define admin-specific hooks and
+ * public-facing site hooks.
  */
 require plugin_dir_path( __FILE__ ) . 'includes/admin/class-pixi-image-gallery.php';
 
@@ -81,7 +54,6 @@ require plugin_dir_path( __FILE__ ) . 'includes/admin/class-pixi-image-gallery.p
  * admin-specific hooks, and public-facing site hooks.
  */
 require plugin_dir_path( __FILE__ ) . 'includes/admin/class-pixi-helper.php';
-
 
 /**
  * Begins execution of the plugin.
@@ -92,9 +64,8 @@ require plugin_dir_path( __FILE__ ) . 'includes/admin/class-pixi-helper.php';
  *
  * @since    1.0.0
  */
-function run_pixi_image_gallery() {
-
+function pixi_image_gallery_run() {
 	$plugin = new Pixi_Image_Gallery();
 	$plugin->run();
 }
-run_pixi_image_gallery();
+pixi_image_gallery_run();

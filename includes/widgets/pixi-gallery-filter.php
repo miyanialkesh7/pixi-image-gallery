@@ -18,7 +18,6 @@ if ( ! defined( 'ABSPATH' ) ) {
  * @since 1.0.0
  */
 class Pixi_Image_Gallery_Filter extends \Elementor\Widget_Base {
-
 	/**
 	 * Get widget name.
 	 *
@@ -46,7 +45,6 @@ class Pixi_Image_Gallery_Filter extends \Elementor\Widget_Base {
 		return 'eicon-gallery-masonry';
 	}
 
-
 	/**
 	 * Get widget categories.
 	 *
@@ -55,7 +53,6 @@ class Pixi_Image_Gallery_Filter extends \Elementor\Widget_Base {
 	public function get_categories() {
 		return array( 'pixi-category' );
 	}
-
 
 	/**
 	 * Get widget style depends
@@ -83,15 +80,12 @@ class Pixi_Image_Gallery_Filter extends \Elementor\Widget_Base {
 		);
 	}
 
-
-
 	/**
 	 * Register  widget controls.
 	 *
 	 * Add input fields to allow the user to customize the widget settings.
 	 */
 	protected function register_controls() {
-
 		$this->start_controls_section(
 			'settings_section',
 			array(
@@ -836,7 +830,6 @@ class Pixi_Image_Gallery_Filter extends \Elementor\Widget_Base {
 	 * @access protected
 	 */
 	protected function render() {
-
 		$settings = $this->get_settings_for_display();
 
 		$hover_effects_style = $settings['hover_effects_style'];
@@ -862,8 +855,6 @@ class Pixi_Image_Gallery_Filter extends \Elementor\Widget_Base {
 						?>
 						<button class="active" data-filter="*"><?php echo esc_html( $settings['all_title'] ); ?></button>
 
-
-
 						<?php
 						foreach ( $settings['filter_lists'] as $filter_item ) {
 							$remove_space_filter = str_replace( ' ', '', $filter_item['filter_name'] );
@@ -878,11 +869,9 @@ class Pixi_Image_Gallery_Filter extends \Elementor\Widget_Base {
 					?>
 				</div>
 
-
 				<div class="row pixi-grid pixi-gallery-wrapper <?php echo esc_attr( $settings['column_gap'] ); ?>">
 				<?php
 				foreach ( $settings['gallery_lists'] as $gallery_item ) {
-
 						$control_name_lists = explode( ', ', $gallery_item['control_name'] );
 
 						$control_single_name = implode( ' ', $control_name_lists );
@@ -930,10 +919,6 @@ class Pixi_Image_Gallery_Filter extends \Elementor\Widget_Base {
 			</div>
 		</div>
 		<!-- End Portfolio here -->    
-		
-			
-	
-
 
 		<?php
 	}

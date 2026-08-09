@@ -18,7 +18,6 @@ if ( ! defined( 'ABSPATH' ) ) {
  * @since 1.0.0
  */
 class Pixi_Image_Gallery_Custom_Filter extends \Elementor\Widget_Base {
-
 	/**
 	 * Get widget name.
 	 *
@@ -46,7 +45,6 @@ class Pixi_Image_Gallery_Custom_Filter extends \Elementor\Widget_Base {
 		return 'eicon-inner-section';
 	}
 
-
 	/**
 	 * Get widget categories.
 	 *
@@ -55,7 +53,6 @@ class Pixi_Image_Gallery_Custom_Filter extends \Elementor\Widget_Base {
 	public function get_categories() {
 		return array( 'pixi-category' );
 	}
-
 
 	/**
 	 * Get widget style depends
@@ -89,7 +86,6 @@ class Pixi_Image_Gallery_Custom_Filter extends \Elementor\Widget_Base {
 	 * Add input fields to allow the user to customize the widget settings.
 	 */
 	protected function register_controls() {
-
 		$this->start_controls_section(
 			'settings_section',
 			array(
@@ -600,7 +596,6 @@ class Pixi_Image_Gallery_Custom_Filter extends \Elementor\Widget_Base {
 		return join( ' ', $gallery_array );
 	}
 
-
 	/**
 	 * Render  widget output on the frontend.
 	 *
@@ -610,7 +605,6 @@ class Pixi_Image_Gallery_Custom_Filter extends \Elementor\Widget_Base {
 	 * @access protected
 	 */
 	protected function render() {
-
 		$settings = $this->get_settings_for_display();
 
 		$hover_effects_style = $settings['hover_effects_style'];
@@ -665,7 +659,6 @@ class Pixi_Image_Gallery_Custom_Filter extends \Elementor\Widget_Base {
 
 				</div>
 
-
 				<div class="row pixi-grid pixi-grid2 pixi-gallery-wrapper <?php echo esc_attr( $settings['column_gap'] ); ?>">
 
 				<?php
@@ -707,7 +700,6 @@ class Pixi_Image_Gallery_Custom_Filter extends \Elementor\Widget_Base {
 			</div>
 		</div>
 		<!-- End Portfolio here -->    
-		
 
 		<?php
 	}

@@ -19,7 +19,6 @@ if ( ! defined( 'ABSPATH' ) ) {
  * @since 1.0.0
  */
 final class Plugin {
-
 	/**
 	 * Addon Version
 	 *
@@ -65,7 +64,6 @@ final class Plugin {
 	 * @return \Pixi_Image_Gallery\Plugin An instance of the class.
 	 */
 	public static function instance() {
-
 		if ( is_null( self::$instance ) ) {
 			self::$instance = new self();
 		}
@@ -82,7 +80,6 @@ final class Plugin {
 	 * @access public
 	 */
 	public function __construct() {
-
 		add_action( 'wp_ajax_pixi_dismiss_elementor_notice', array( $this, 'ajax_dismiss_elementor_notice' ) );
 
 		if ( $this->is_compatible() ) {
@@ -98,7 +95,6 @@ final class Plugin {
 	 * @access public
 	 */
 	public function ajax_dismiss_elementor_notice() {
-
 		check_ajax_referer( 'pixi_dismiss_elementor_notice', 'nonce' );
 
 		if ( ! current_user_can( 'activate_plugins' ) ) {
@@ -119,7 +115,6 @@ final class Plugin {
 	 * @access public
 	 */
 	public function is_compatible() {
-
 		// Check if Elementor installed and activated.
 		if ( ! did_action( 'elementor/loaded' ) ) {
 			add_action( 'admin_notices', array( $this, 'admin_notice_missing_main_plugin' ) );
@@ -152,7 +147,6 @@ final class Plugin {
 	 * @access public
 	 */
 	public function admin_notice_missing_main_plugin() {
-
 		// Not a form submission and no state change; only clearing a local copy of the query var.
 		if ( isset( $_GET['activate'] ) ) { // phpcs:ignore WordPress.Security.NonceVerification.Recommended
 			unset( $_GET['activate'] );
@@ -223,7 +217,6 @@ final class Plugin {
 	 * @access public
 	 */
 	public function admin_notice_minimum_elementor_version() {
-
 		// Not a form submission and no state change; only clearing a local copy of the query var.
 		if ( isset( $_GET['activate'] ) ) { // phpcs:ignore WordPress.Security.NonceVerification.Recommended
 			unset( $_GET['activate'] );
@@ -249,7 +242,6 @@ final class Plugin {
 	 * @access public
 	 */
 	public function admin_notice_minimum_php_version() {
-
 		// Not a form submission and no state change; only clearing a local copy of the query var.
 		if ( isset( $_GET['activate'] ) ) { // phpcs:ignore WordPress.Security.NonceVerification.Recommended
 			unset( $_GET['activate'] );
@@ -277,7 +269,6 @@ final class Plugin {
 	 * @access public
 	 */
 	public function init() {
-
 		add_action( 'elementor/widgets/register', array( $this, 'register_widgets' ) );
 
 		add_action( 'elementor/elements/categories_registered', array( $this, 'custom_pixi_widget_categories' ) );
@@ -297,7 +288,6 @@ final class Plugin {
 	 * @param \Elementor\Widgets_Manager $widgets_manager Elementor widgets manager.
 	 */
 	public function register_widgets( $widgets_manager ) {
-
 		require_once __DIR__ . '/widgets/pixi-gallery.php';
 		require_once __DIR__ . '/widgets/pixi-gallery-filter.php';
 		require_once __DIR__ . '/widgets/pixi-gallery-custom-filter.php';
@@ -306,7 +296,6 @@ final class Plugin {
 		$widgets_manager->register( new \Pixi_Image_Gallery\Pixi_Image_Gallery_Filter() );
 		$widgets_manager->register( new \Pixi_Image_Gallery\Pixi_Image_Gallery_Custom_Filter() );
 	}
-
 
 	/**
 	 * Enqueue/Registers styles.
@@ -317,7 +306,6 @@ final class Plugin {
 		wp_enqueue_style( 'animate', plugins_url( 'assets/css/animate.css', __FILE__ ), array(), PIXI_IMAGE_GALLERY_VERSION );
 		wp_enqueue_style( 'venobox', plugins_url( 'assets/css/venobox.min.css', __FILE__ ), array(), PIXI_IMAGE_GALLERY_VERSION );
 	}
-
 
 	/**
 	 * Enqueue/Registers scripts.
@@ -338,7 +326,6 @@ final class Plugin {
 	 * @param \Elementor\Elements_Manager $elements_manager Elementor elements manager.
 	 */
 	public function custom_pixi_widget_categories( $elements_manager ) {
-
 		$categories                  = array();
 		$categories['pixi-category'] =
 			array(

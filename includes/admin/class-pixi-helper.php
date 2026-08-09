@@ -15,7 +15,6 @@ if ( ! defined( 'ABSPATH' ) ) {
  * @since 1.0.0
  */
 function pixi_create_gallery_items_cpt() {
-
 	$labels = array(
 		'name'                  => _x( 'Pixi Gallerys', 'Post Type General Name', 'pixi-image-gallery' ),
 		'singular_name'         => _x( 'pixi gallery items', 'Post Type Singular Name', 'pixi-image-gallery' ),
@@ -76,7 +75,6 @@ add_action( 'init', 'pixi_create_gallery_items_cpt', 0 );
  * @since 1.0.0
  */
 function pixi_create_gallery_category_taxonomy() {
-
 	$labels = array(
 		'name'              => _x( 'Categories', 'taxonomy general name', 'pixi-image-gallery' ),
 		'singular_name'     => _x( 'Category', 'taxonomy singular name', 'pixi-image-gallery' ),

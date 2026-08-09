@@ -18,7 +18,6 @@ if ( ! defined( 'ABSPATH' ) ) {
  * @since 1.0.0
  */
 class Pixi_Image_Gallery_Lite extends \Elementor\Widget_Base {
-
 	/**
 	 * Get widget name.
 	 *
@@ -46,7 +45,6 @@ class Pixi_Image_Gallery_Lite extends \Elementor\Widget_Base {
 		return 'eicon-gallery-grid';
 	}
 
-
 	/**
 	 * Get widget categories.
 	 *
@@ -68,15 +66,12 @@ class Pixi_Image_Gallery_Lite extends \Elementor\Widget_Base {
 		);
 	}
 
-
-
 	/**
 	 * Register  widget controls.
 	 *
 	 * Add input fields to allow the user to customize the widget settings.
 	 */
 	protected function register_controls() {
-
 		$this->start_controls_section(
 			'content_section',
 			array(
@@ -688,7 +683,6 @@ class Pixi_Image_Gallery_Lite extends \Elementor\Widget_Base {
 	 * @access protected
 	 */
 	protected function render() {
-
 		$settings = $this->get_settings_for_display();
 
 		$hover_effects_style  = $settings['hover_effects_style'];
@@ -735,7 +729,6 @@ class Pixi_Image_Gallery_Lite extends \Elementor\Widget_Base {
 									<div class="pixi-content">
 									<?php
 									if ( ! empty( $gallery_item['title'] ) ) {
-
 										// Allowed tags for the heading, falling back to h4 for anything unexpected.
 										$allowed_tags = array( 'h1', 'h2', 'h3', 'h4', 'h5', 'h6', 'div', 'span' );
 										$tag          = isset( $gallery_item['heading_tag'] ) && in_array( $gallery_item['heading_tag'], $allowed_tags, true ) ? $gallery_item['heading_tag'] : 'h4';
@@ -773,10 +766,6 @@ class Pixi_Image_Gallery_Lite extends \Elementor\Widget_Base {
 				<?php } ?>
 			</div>
 		</div>
-
-	
-	
-
 
 		<?php
 	}

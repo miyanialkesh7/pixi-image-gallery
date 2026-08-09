@@ -21,7 +21,6 @@
  * @author     Esrat Sultana <#>
  */
 class Pixi_Image_Gallery_Loader {
-
 	/**
 	 * The array of actions registered with WordPress.
 	 *
@@ -46,7 +45,6 @@ class Pixi_Image_Gallery_Loader {
 	 * @since    1.0.0
 	 */
 	public function __construct() {
-
 		$this->actions = array();
 		$this->filters = array();
 	}
@@ -94,7 +92,6 @@ class Pixi_Image_Gallery_Loader {
 	 * @return   array                                  The collection of actions and filters registered with WordPress.
 	 */
 	private function add( $hooks, $hook, $component, $callback, $priority, $accepted_args ) {
-
 		$hooks[] = array(
 			'hook'          => $hook,
 			'component'     => $component,
@@ -112,7 +109,6 @@ class Pixi_Image_Gallery_Loader {
 	 * @since    1.0.0
 	 */
 	public function run() {
-
 		foreach ( $this->filters as $hook ) {
 			add_filter( $hook['hook'], array( $hook['component'], $hook['callback'] ), $hook['priority'], $hook['accepted_args'] );
 		}
